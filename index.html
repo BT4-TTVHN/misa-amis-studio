@@ -922,10 +922,14 @@ const external=(href,label)=>`<a href="${enc(href)}" target="_blank" rel="norefe
 
 
 
+const totalDiscount=v=>v.storeOff+v.special+v.trainOff;
 function financialVariant(s,t){
  const v=calculate(s,t);
- const amounts=[[v.list,"Phần mềm theo niêm yết"],[-v.storeOff,"Ưu đãi trên MISA Store"],[v.training,"Đào tạo một lần"],[v.service,"Dịch vụ khác một lần"],[-v.trainOff,"Giảm tiền đào tạo"+(t.trainingUnit==="vnd"?"":" ("+t.training+"%)")],[-v.special,"Giảm tiền phần mềm"+(t.softwareUnit==="vnd"?"":" ("+t.software+"%)")],[v.total,"Tổng thanh toán"]];
- return `<div class="variant${t.years===s.selected?" live":""}" data-variant="${t.years}"><div class="invest"><div class="metriccard main"><small>Phương án ${v.years} năm</small><strong>${money(v.total)}</strong></div><div class="metriccard"><small>Thời gian sử dụng</small><strong>${v.months} tháng</strong></div><div class="metriccard"><small>Bình quân/tháng sử dụng</small><strong>${money(v.avg)}</strong></div></div>${storeFees(s,t.years).map(f=>`<p class="notes">Đã tính ${enc(f.name)} · ${money(f.amount)}</p>`).join("")}<h3 class="label">Cách tính phương án ${v.years} năm</h3><div class="sum">${amounts.filter(([n],i)=>n!==0||i===amounts.length-1).map(([n,label])=>`<div><span>${enc(label)}</span><strong class="${n<0?"benefit":""}">${money(n)}</strong></div>`).join("")}</div></div>`;
+ const amounts=[
+  [v.list,"Phần mềm theo niêm yết"],[v.training,"Đào tạo một lần"],[v.service,"Dịch vụ khác một lần"]
+ ].filter(([n])=>n!==0);
+ amounts.push([0-totalDiscount(v),"Tổng ưu đãi"],[v.total,"Tổng thanh toán"]);
+ return `<div class="variant${t.years===s.selected?" live":""}" data-variant="${t.years}"><div class="invest"><div class="metriccard main"><small>Phương án ${v.years} năm</small><strong>${money(v.total)}</strong></div><div class="metriccard"><small>Thời gian sử dụng</small><strong>${v.months} tháng</strong></div><div class="metriccard"><small>Bình quân/tháng sử dụng</small><strong>${money(v.avg)}</strong></div></div>${storeFees(s,t.years).map(f=>`<p class="notes">Đã tính ${enc(f.name)} · ${money(f.amount)}</p>`).join("")}<h3 class="label">Cách tính phương án ${v.years} năm</h3><div class="sum">${amounts.map(([n,label])=>`<div><span>${enc(label)}</span><strong class="${n<0?"benefit":""}">${money(n)}</strong></div>`).join("")}</div></div>`;
 }
 function workflowSteps(raw){
  if(!raw.length)return '<p class="notes">Hai bên thống nhất các bước thực hiện khi khảo sát nghiệp vụ.</p>';
@@ -949,7 +953,7 @@ function quoteDetailTable(s){
  const services=s.services.map(r=>row(r.name,serviceDescription(r),r.qty,SERVICE_TYPES[r.type]?.unit||"Gói",r.price,(r.price||0)*r.qty)).join("");
  return `<div class="tabwrap"><table class="quote-table"><colgroup><col style="width:5%"><col style="width:43%"><col style="width:7%"><col style="width:10%"><col style="width:17%"><col style="width:18%"></colgroup><thead><tr><th>STT</th><th>Mô tả gói sản phẩm / dịch vụ</th><th class="n">SL</th><th>ĐVT</th><th class="n">Đơn giá</th><th class="n">Thành tiền</th></tr></thead><tbody><tr class="section-row"><th colspan="5">A. CHI PHÍ PHẦN MỀM</th><th class="n">${money(v.list)}</th></tr>${software}<tr class="section-row"><th colspan="5">B. DỊCH VỤ TƯ VẤN VÀ ĐÀO TẠO</th><th class="n">${money(v.training+v.service)}</th></tr>${services||'<tr><td colspan="6">Chưa đưa dịch vụ tư vấn / đào tạo vào cấu hình báo giá.</td></tr>'}<tr class="grand-row"><th colspan="5">TỔNG CỘNG (A + B) · TRƯỚC ƯU ĐÃI</th><th class="n">${money(v.list+v.training+v.service)}</th></tr></tbody></table></div><p class="notes">Cơ sở so sánh: 12 tháng sử dụng và dịch vụ tính một lần. Gói bán theo chu kỳ dài hơn được tính nguyên gói, thể hiện tại cột ĐVT. Tổng thanh toán từng kỳ hạn sau ưu đãi ở phần tiếp theo.</p>`;
 }
-function investmentTable(s){return `<div class="tabwrap"><table class="investment-table"><thead><tr><th>Phương án</th><th class="n">Trước ưu đãi</th><th class="n">Tổng ưu đãi</th><th class="n">Thanh toán</th><th class="n">Bình quân / tháng</th></tr></thead><tbody>${s.terms.map(t=>{const v=calculate(s,t);return `<tr data-row-year="${t.years}" class="${t.years===s.selected?"selected":""}"><td><b>${t.years} năm</b>${t.offerNote?`<small>${enc(t.offerNote)}</small>`:""}<small>${v.months} tháng sử dụng${v.gift?" · tặng "+v.gift+" tháng":""}</small></td><td class="n">${money(v.list+v.training+v.service)}</td><td class="n benefit">${money(v.storeOff+v.special+v.trainOff)}<small>Store: ${money(v.storeOff)}<br>Phần mềm: ${money(v.special)}<br>Đào tạo: ${money(v.trainOff)}</small></td><td class="n"><b>${money(v.total)}</b></td><td class="n">${money(v.avg)}</td></tr>`;}).join("")}</tbody></table></div>`;}
+function investmentTable(s){return `<div class="tabwrap"><table class="investment-table"><thead><tr><th>Phương án</th><th class="n">Trước ưu đãi</th><th class="n">Tổng ưu đãi</th><th class="n">Thanh toán</th><th class="n">Bình quân / tháng</th></tr></thead><tbody>${s.terms.map(t=>{const v=calculate(s,t);return `<tr data-row-year="${t.years}" class="${t.years===s.selected?"selected":""}"><td><b>${t.years} năm</b>${t.offerNote?`<small>${enc(t.offerNote)}</small>`:""}<small>${v.months} tháng sử dụng${v.gift?" · tặng "+v.gift+" tháng":""}</small></td><td class="n">${money(v.list+v.training+v.service)}</td><td class="n benefit">${money(totalDiscount(v))}</td><td class="n"><b>${money(v.total)}</b></td><td class="n">${money(v.avg)}</td></tr>`;}).join("")}</tbody></table></div>`;}
 function addonTable(s){
  const seen=new Set(),rows=[];
  for(const l of s.lines){const w=lineInfo(l),id=w.prod.id+":"+w.p.name;if(seen.has(id))continue;seen.add(id);
@@ -1011,7 +1015,7 @@ function trackDocument(s,method){
 }
 function summaryOf(s){
  const t=activeTerm(s),v=calculate(s,t),m=s.track||readTrack();
- return {id:s.id,ref:s.ref,client:s.client,author:s.author,issued:s.issued,expiry:s.expiry,createdAt:m.createdAt,updatedAt:m.updatedAt,exportedAt:m.exportedAt,exportType:m.exportType,stage:m.stage,follow:m.follow,sent:m.sent,years:v.years,months:v.months,total:v.errors.length?null:v.total,discount:v.errors.length?null:v.storeOff+v.special+v.trainOff,products:[...new Set(s.lines.map(l=>lineInfo(l).name))].join(", ")};
+ return {id:s.id,ref:s.ref,client:s.client,author:s.author,issued:s.issued,expiry:s.expiry,createdAt:m.createdAt,updatedAt:m.updatedAt,exportedAt:m.exportedAt,exportType:m.exportType,stage:m.stage,follow:m.follow,sent:m.sent,years:v.years,months:v.months,total:v.errors.length?null:v.total,discount:v.errors.length?null:totalDiscount(v),products:[...new Set(s.lines.map(l=>lineInfo(l).name))].join(", ")};
 }
 function readSummary(v){
  if(!v||typeof v!=="object"||!trim(v.id,100)||!trim(v.client,180)||!trim(v.author,180))throw Error("Dữ liệu báo giá chưa đủ thông tin.");
