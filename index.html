@@ -798,7 +798,8 @@ function defaultTerms() {return {years:3,gift:0,software:0,training:0,store:null
 function calculate(s,t) {
  const years=int(t.years,10,1), fee=sumOf(storeFees(s,years).map(f=>f.amount)),list=sumOf(s.lines.map(l=>listedAmount(l,years)))+fee;
  const auto=sumOf(s.lines.map(l=>defaultStoreAmount(l,years)))+fee;
- const override=optionalMoney(t.store), store=override===null?auto:override;
+ const saved=optionalMoney(t.store), useSaved=saved!==null&&saved<=list;
+ const store=useSaved?saved:auto;
 
  const amount=r=>int(r.qty,1000,1)*(optionalMoney(r.price)||0);
  const training=sumOf(s.services.filter(trainingOf).map(amount));
@@ -812,10 +813,8 @@ function calculate(s,t) {
  if(!s.lines.length)errors.push("Thêm ít nhất một phân hệ phần mềm.");
  if(s.lines.some(l=>lineInfo(l).unpriced))errors.push("Hoàn thiện tên, đơn giá và quy cách các phân hệ.");
  if(s.services.some(l=>optionalMoney(l.price)===null||!trim(l.name)))errors.push("Hoàn thiện tên và đơn giá dịch vụ.");
- if(override!==null&&override>list)errors.push("Tiền phần mềm trên Store vượt giá niêm yết của cấu hình.");
- if(override!==null&&!trim(t.storeNote))errors.push("Ghi căn cứ cho số tiền sau ưu đãi trên Store.");
- if(override===null&&s.lines.some(l=>{const w=lineInfo(l);return w.needStore||(years>1&&w.prod.storeCheck);}))errors.push("Nhập tổng tiền phần mềm đã đối chiếu trên Store cho kỳ hạn này.");
- return {years,months,gift,list,auto,store,storeOff:list-store,training,service,trainRate,trainOff,special,total,avg:Math.round(total/months),errors,discounted:special>0||trainOff>0};
+ const checkStore=!useSaved&&(saved!==null||s.lines.some(l=>{const w=lineInfo(l);return w.needStore||(years>1&&w.prod.storeCheck);}));
+ return {years,months,gift,list,auto,store,useSaved,checkStore,storeOff:list-store,training,service,trainRate,trainOff,special,total,avg:Math.round(total/months),errors,discounted:special>0||trainOff>0};
 }
 
 
@@ -1615,7 +1614,7 @@ function saveRetail(index){
  const had=S.terms.some(t=>optionalMoney(t.store)!==null);
  wipeStore();mutated();retailDraft=null;
  $("ra-panel-"+index)?.scrollIntoView({block:"nearest"});
- toast(had?"Đã cập nhật cấu hình. Nhập lại tổng tiền sau ưu đãi Store cho từng kỳ hạn.":"Đã cập nhật sản phẩm mua thêm.");
+ toast(had?"Đã tính lại giá theo cấu hình mới cho từng kỳ hạn.":"Đã cập nhật sản phẩm mua thêm.");
 }
 function retailAction(cmd,id,num){
  if(cmd==="retail-open")return startRetail(Number(id));
@@ -1659,8 +1658,8 @@ function productsForm(){return `<div class="panel-head"><div><h2>Phần mềm & 
 function commercial(){
  const t=activeTerm(S),v=calculate(S,t),y=t.years,k="term."+y+".";
 
- return `<h2>Kỳ hạn và chính sách giá</h2><p class="help hsub">Mỗi kỳ hạn có ưu đãi riêng. Để giảm 15% cho cả phần mềm và đào tạo, nhập 15% vào cả hai ô. Mỗi hạng mục chỉ áp dụng một mức giảm thêm.</p><div class="terms">${S.terms.map(a=>`<button class="term ${a.years===y?"on":""}" data-act="term:${a.years}">${a.years} năm</button>`).join("")}${ibtn("add-term","Thêm kỳ hạn","plus")}</div><div class="fieldgrid">${field("Tiền phần mềm sau Store · cả "+y+" năm (đ)",k+"store",t.store,{type:"number",full:true,placeholder:dol(v.auto)+" · công cụ tính",hint:"Điền đúng tổng tiền phần mềm cho kỳ hạn nếu Store có ưu đãi theo số lượng, combo hoặc chương trình riêng. Không gồm đào tạo."})}${field("Tên ưu đãi hiển thị trên báo giá",k+"offerNote",t.offerNote,{full:true,limit:240,placeholder:"Ví dụ Ưu đãi triển khai nhiều phân hệ",hint:"Tùy chọn cho kỳ hạn này. Khoản giảm được tính theo số nhập bên dưới."})}${field("Căn cứ đối chiếu Store (nội bộ)",k+"storeNote",t.storeNote,{full:true,placeholder:"Ghi ngày hoặc mã báo giá nếu nhập giá Store riêng",limit:600})}${field("Giảm tiền phần mềm ("+(t.softwareUnit==="vnd"?"đ":"%")+")",k+"software",t.software,{type:"number",step:"any",max:t.softwareUnit==="vnd"?1e12:100,hint:"Tính trên tiền phần mềm sau ưu đãi Store."})}${field("Đơn vị giảm phần mềm",k+"softwareUnit",t.softwareUnit||"percent",{options:[["percent","Phần trăm (%)"],["vnd","Số tiền (đ)"]]})}${field("Giảm tiền đào tạo ("+(t.trainingUnit==="vnd"?"đ":"%")+")",k+"training",t.training,{type:"number",step:"any",max:t.trainingUnit==="vnd"?1e12:100,hint:"Tính trên phí đào tạo. Điền 0 nếu giữ nguyên giá."})}${field("Đơn vị giảm đào tạo",k+"trainingUnit",t.trainingUnit||"percent",{options:[["percent","Phần trăm (%)"],["vnd","Số tiền (đ)"]]})}
-${field("Số tháng sử dụng tặng thêm",k+"gift",t.gift,{options:Array.from({length:maxGift(y)+1},(_,i)=>[i,i+" tháng"]),hint:"Trần 2 năm: 1 tháng · từ 3 năm: 2 tháng · từ 5 năm: 3 tháng."})}</div><div class="subsection"><h3>Đối chiếu phép tính</h3><div class="sumrows" id="term-math">${[["Phần mềm theo niêm yết",v.list],["Ưu đãi Store", -v.storeOff],["Phần mềm sau Store",v.store],["Đào tạo một lần",v.training],["Dịch vụ khác một lần",v.service],["Ưu đãi đào tạo riêng",-v.trainOff],["Giảm tiền phần mềm",-v.special],["Tổng thanh toán",v.total]].map(([n,a])=>`<div class="sumrow"><span>${n}</span><b>${money(a)}</b></div>`).join("")}</div>${v.errors.length?`<div class="warnbox">${v.errors.map(enc).join("<br>")}</div>`:""}</div><div class="sectionfoot">${btn("preview:quote","Xem báo giá","eye","small")}${S.terms.length>1?btn("remove-term","Bỏ phương án "+y+" năm","trash","small ghost"):""}</div><div class="subsection">${field("Điều kiện thanh toán", "payment",S.payment,{type:"textarea",rows:3})}</div>`;
+ return `<h2>Kỳ hạn và chính sách giá</h2><p class="help hsub">Mỗi kỳ hạn có ưu đãi riêng. Để giảm 15% cho cả phần mềm và đào tạo, nhập 15% vào cả hai ô. Mỗi hạng mục chỉ áp dụng một mức giảm thêm.</p><div class="terms">${S.terms.map(a=>`<button class="term ${a.years===y?"on":""}" data-act="term:${a.years}">${a.years} năm</button>`).join("")}${ibtn("add-term","Thêm kỳ hạn","plus")}</div><div class="fieldgrid">${field("Giảm tiền phần mềm ("+(t.softwareUnit==="vnd"?"đ":"%")+")",k+"software",t.software,{type:"number",step:"any",max:t.softwareUnit==="vnd"?1e12:100,hint:"Tính trên tiền phần mềm sau ưu đãi Store."})}${field("Đơn vị giảm phần mềm",k+"softwareUnit",t.softwareUnit||"percent",{options:[["percent","Phần trăm (%)"],["vnd","Số tiền (đ)"]]})}${field("Giảm tiền đào tạo ("+(t.trainingUnit==="vnd"?"đ":"%")+")",k+"training",t.training,{type:"number",step:"any",max:t.trainingUnit==="vnd"?1e12:100,hint:"Tính trên phí đào tạo. Điền 0 nếu giữ nguyên giá."})}${field("Đơn vị giảm đào tạo",k+"trainingUnit",t.trainingUnit||"percent",{options:[["percent","Phần trăm (%)"],["vnd","Số tiền (đ)"]]})}
+${field("Số tháng sử dụng tặng thêm",k+"gift",t.gift,{options:Array.from({length:maxGift(y)+1},(_,i)=>[i,i+" tháng"]),hint:"Trần 2 năm: 1 tháng · từ 3 năm: 2 tháng · từ 5 năm: 3 tháng."})}</div><div class="subsection"><h3>Đối chiếu phép tính</h3><div class="sumrows" id="term-math">${[["Phần mềm theo niêm yết",v.list],["Ưu đãi Store", -v.storeOff],[v.useSaved?"Phần mềm sau Store (giá đã lưu)":"Phần mềm sau Store",v.store],["Đào tạo một lần",v.training],["Dịch vụ khác một lần",v.service],["Ưu đãi đào tạo riêng",-v.trainOff],["Giảm tiền phần mềm",-v.special],["Tổng thanh toán",v.total]].map(([n,a])=>`<div class="sumrow"><span>${n}</span><b>${money(a)}</b></div>`).join("")}</div>${v.errors.length?`<div class="warnbox">${v.errors.map(enc).join("<br>")}</div>`:""}</div><div class="sectionfoot">${btn("preview:quote","Xem báo giá","eye","small")}${S.terms.length>1?btn("remove-term","Bỏ phương án "+y+" năm","trash","small ghost"):""}</div><div class="subsection">${field("Điều kiện thanh toán", "payment",S.payment,{type:"textarea",rows:3})}</div>`;
 }
 function companyForm(){return `<h2>MISA & thông tin báo giá</h2><p class="help hsub">Logo dùng chung trên công cụ, báo giá và đề án. Nội dung bên dưới được lưu riêng trong hồ sơ.</p><div class="brand-preview">${brand()}<span>Tin cậy · Tiện ích · Tận tình</span></div><div class="fieldgrid">${field("Tên đơn vị báo giá","sellerName",S.sellerName,{full:true})}${field("Địa chỉ đơn vị báo giá","sellerAddress",S.sellerAddress,{full:true,limit:600})}${field("Mã số thuế MISA","sellerTax",S.sellerTax)}${field("Tiêu đề giới thiệu MISA","misaTitle",S.misaTitle,{full:true})}${field("Giới thiệu MISA","misaIntro",S.misaIntro,{type:"textarea",full:true,rows:5,limit:6000})}${field("Thông tin nổi bật","misaFacts",S.misaFacts,{type:"textarea",full:true,rows:3,hint:"Tối đa 6 dòng, mỗi dòng gồm số liệu | diễn giải. Có thể sửa hoặc xóa các số liệu không muốn trình bày."})}${field("Giá trị mang lại cho doanh nghiệp","misaBenefits",S.misaBenefits,{type:"textarea",full:true,rows:4,hint:"Tối đa 6 dòng, mỗi dòng gồm tiêu đề | mô tả."})}</div><p class="help hsub">Tham khảo: ${external("https://www.misa.vn/cong-ty/","Giới thiệu MISA")} · ${external("https://amis.misa.vn/gioi-thieu-misa-amis/","Nền tảng MISA AMIS")}. Thông tin mẫu đối chiếu ngày 12/12/2026.</p><div class="subsection"><h3>Lời mở đầu và điều kiện báo giá</h3><div class="fieldgrid">${field("Lời mở đầu báo giá","quoteIntro",S.quoteIntro,{type:"textarea",full:true})}${field("Ghi chú thương mại / thuế / hóa đơn","quoteNote",S.quoteNote,{type:"textarea",full:true})}${field("Các bước triển khai sau báo giá","delivery",S.delivery,{type:"textarea",full:true,rows:4,hint:"Phân tách các bước bằng dấu → hoặc xuống dòng."})}</div></div>`;}
 function proposalForm(){
@@ -1710,8 +1709,9 @@ function focusCard(index){const el=document.querySelectorAll(".editor-card")[ind
 function showSaved(){modal("Hồ sơ trên trình duyệt này",`<div class="actions">${btn("new","Tạo hồ sơ","plus","primary small")}${btn("import","Nhập tệp hồ sơ","upload","small")}${btn("backup","Tải bản sao hiện tại","download","small")+btn("qt-backup","Sao lưu tất cả","download","small")+btn("qt-import","Nhập bản sao","upload","small")}</div><div>${db.items.map(s=>`<button class="choice" data-act="open:${enc(s.id)}"><span><strong>${enc(s.client||"Hồ sơ mới")}</strong><small>${enc(s.ref)} · ${s.lines.length} phân hệ · ${s.terms.map(i=>i.years).join(", ")} năm</small></span>${s.id===S.id?pill("Đang mở","ok"):ico("chev")}</button>`).join("")}</div>`);}
 function exportModal(){
  const errors=checks(S),blocked=errors.length;
+ const checkStore=S.terms.some(t=>calculate(S,t).checkStore);
  const desc=errors.length?`<div class="warnbox"><b>Hoàn thiện trước khi xuất</b><ul class="comparelist">${errors.slice(0,12).map(e=>`<li>${enc(e)}</li>`).join("")}</ul></div>`
-:'<p class="softbox">Đã đủ thông tin để xuất tài liệu cho khách hàng.</p>';
+:checkStore?'<p class="softbox">Giá được tính theo cấu hình đã chọn. Kiểm tra ưu đãi riêng của Store theo số lượng và kỳ hạn trước khi gửi khách.</p>':'<p class="softbox">Đã đủ thông tin để xuất tài liệu cho khách hàng.</p>';
  modal("Xuất tài liệu",desc+(!S.cases.length?`<div class="warnbox">Đề án chưa có bài toán. Có thể thêm gợi ý theo phân hệ tại mục Nội dung đề án.</div>`:"")+["quote","proposal"].map(k=>`<div class="mini"><div class="panel-head"><div><h3>${k==="quote"?"Báo giá chi tiết":"Đề án chuyển đổi số"}</h3><p class="help hsub">${k==="quote"?"Cấu hình, chi phí, kỳ hạn và điều kiện thanh toán.":"Bài toán, quy trình, lộ trình và phương án đầu tư."}</p></div>${ico(k==="quote"?"receipt":"monitor")}</div><div class="actions">${btn("preview:"+k,"Xem nháp","eye","small")}${btn("download:"+k,"Tải HTML","download","small",blocked?"disabled":"")}${btn("print:"+k,"In / lưu PDF","print","small",blocked?"disabled":"")}</div></div>`).join(""));
 }
 function displayDoc(k,draft,print=false,project=S){
@@ -1746,7 +1746,7 @@ function change(path,val,refresh=true) {
   else if(["profiles","branches","users","quantity"].includes(key))l[key]=int(val,100000,["quantity","users"].includes(key)?1:0);else l[key]=val;
  }else if(group==="svc"){const a=S.services[Number(id)];a[key]=key==="price"?optionalMoney(val):key==="qty"?int(val,1000,1):val;}
  else if(group==="term"){
-  const t=S.terms.find(x=>x.years===Number(id));if(key.endsWith("Unit")&&t[key]!==val)t[key.slice(0,-4)]=0;t[key]=key==="store"?optionalMoney(val):key==="gift"?int(val,maxGift(t.years)):["software","training"].includes(key)?Number(val):val;
+  const t=S.terms.find(x=>x.years===Number(id));if(key.endsWith("Unit")&&t[key]!==val)t[key.slice(0,-4)]=0;t[key]=key==="gift"?int(val,maxGift(t.years)):["software","training"].includes(key)?Number(val):val;
 
  }else if(group==="caption")S.cases[Number(id)].pictures[Number(key)].caption=val;else if(group==="case"){
  const c=S.cases[Number(id)];if(key==="product"&&c.product!==val){c.topic="";c.modules=(c.modules||[]).filter(x=>x!==val);}c[key]=val;
@@ -1776,7 +1776,7 @@ function change(path,val,refresh=true) {
  const aside=document.querySelector(".desktop-summary");if(aside)aside.innerHTML=side();
  if(path==="client"){const cover=document.querySelector(".clientname");if(cover)cover.textContent=S.client||"Khách hàng mới";}
 }
-function wipeStore(){for(const t of S.terms){t.store=null;t.storeNote="";}}
+function wipeStore(){for(const t of S.terms){t.store=null;t.storeNote="";t.offerNote="";}}
 
 function mutated(scroll=false){persist();closeModal();render();if(scroll)goEditor();}
 function goEditor(){$("editor-panel")?.scrollIntoView({block:"start",behavior:"instant"});}
@@ -1830,7 +1830,7 @@ async function submitForm(form){
  if(form==="new-form"){
   const dummy=emptyProject(),s=$("new-template").value==="current"?readProject(S):dummy;
   Object.assign(s,{track:dummy.track,id:dummy.id,ref:dummy.ref,issued:dummy.issued,expiry:dummy.expiry,client:trim($("new-name").value,180),author:trim($("new-author").value,180),contact:"",clientAddress:"",clientTax:"",demo:false,legacy:false});
-  if(!s.client||!s.author)throw Error("Điền tên khách và người lập.");if(s!==dummy){s.terms.forEach(t=>{t.store=null;t.storeNote="";});}
+  if(!s.client||!s.author)throw Error("Điền tên khách và người lập.");if(s!==dummy){s.terms.forEach(t=>{t.store=null;t.storeNote="";t.offerNote="";});}
   db.items.push(s);chooseCurrent(s);scheduleTeam();return;
  }
 
