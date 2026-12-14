@@ -76,6 +76,67 @@
 @media(max-width:500px){.bar-inner .topnav{gap:0;justify-content:space-between}.bar-inner .topnav button{font-size:clamp(.75rem,3.43vw,.88rem)}.qt-label.qt-find{grid-column:1/-1}.qt-filters .qt-label:last-child{grid-column:1/-1}.qt-stat{padding:11px 9px}.qt-stats{gap:7px}.qt-stat.money strong{font-size:1.12rem}.qt-stats .qt-stat:nth-child(n+3) span{display:none}.qt-sync{padding:13px 14px}.qt .headline .actions{gap:7px}.qt .headline .actions .btn{padding:8px 10px}.qt .headline .actions svg{display:none}.qt .headline .actions .btn:last-of-type{order:-1}.qt-pairs>div{padding:10px}.qt-label{font-size:.82rem}}
 
 
+
+.ra-panel{margin-top:13px;border-radius:12px;border:1px solid #dae3f5;background:#f6f8ff;padding:14px;overflow-wrap:anywhere}
+.ra-top,.ra-used,.ra-breakdown,.ra-bottom,.ra-context,.ra-total,.ra-line,.ra-single{display:flex;gap:12px;justify-content:space-between;align-items:center}
+.ra-top,.ra-breakdown,.ra-bottom{flex-wrap:wrap}
+.ra-top>div{flex:1 1 160px}
+.ra-panel p,.ra-dialog p,.ra-dialog small,.ra-panel small{display:block;color:#586b86;font-size:.83rem;line-height:1.45;margin:3px 0 0}
+.ra-top b,.ra-used b,.ra-breakdown strong,.ra-line b,.ra-single b{font-size:.92rem;color:#1b365f}
+.ra-top .btn,.ra-dialog .btn{font-size:.86rem;height:auto;min-height:35px}
+.ra-top .btn{background:white;border-color:#c4cef8;color:#3945b1;font-weight:650}
+.ra-top .btn:hover{background:#e8edff}
+.ra-used,.ra-breakdown{border-top:1px solid #dee6f7;margin-top:11px;padding-top:11px;font-size:.86rem}
+.ra-used>span,.ra-single>span{flex:1;min-width:0}
+.ra-used strong,.ra-rowcost b,.ra-single strong{font-size:.91rem;color:#1e439b;white-space:nowrap;font-variant-numeric:tabular-nums}
+.ra-panel .ra-warn{padding:10px 12px;background:#fff5d9;color:#724614;border-radius:9px;margin-top:10px}
+.modal:has(.ra-dialog){width:min(840px,96vw);overflow:hidden}
+.modal:has(.ra-dialog) .modal-body{padding:0}
+.ra-dialog{max-height:calc(89vh - 70px);max-height:calc(89dvh - 70px);display:flex;flex-direction:column;color:#1e3657}
+.ra-context{padding:16px 23px 12px}
+.ra-context a{font-size:.86rem;white-space:nowrap;color:#3945b1}
+.ra-nav{display:flex;flex-wrap:wrap;gap:6px;padding:0 23px 14px;border-bottom:1px solid #dee4f0}
+.ra-nav .btn{background:#f3f6fc;color:#3b4f72;border-color:transparent;font-weight:600}
+.ra-nav .btn.active,.ra-nav .btn.active:hover{color:white;background:#414cc5}
+.ra-list{padding:6px 22px 13px;overflow:auto;overscroll-behavior:contain;min-height:78px;scrollbar-gutter:stable}
+.ra-line,.ra-single{display:grid;grid-template-columns:minmax(200px,1fr) 132px 188px;padding:13px 10px;border-bottom:1px solid #e7ecf4}
+.ra-single{grid-template-columns:20px minmax(0,1fr) auto;cursor:pointer}
+.ra-single input{width:18px;height:18px;accent-color:#404bb6}
+.ra-line:last-child,.ra-single:last-child{border-bottom:none}
+.ra-line.has-value,.ra-single:has(input:checked){border-radius:8px;background:#f0f6ff}
+.ra-counter{display:grid;grid-template-columns:33px minmax(0,1fr) 33px;border:1px solid #d5deee;border-radius:9px;background:white;align-items:center;overflow:hidden}
+.ra-dialog .ra-counter button{border:none;border-radius:0;min-height:36px;box-shadow:none;padding:0;font-size:19px;color:#3444a4;background:#f6f8fd}
+.ra-counter input{border:0;min-height:33px;padding:0;text-align:center;color:#19305b;background:white;min-width:0;font-family:inherit;font-size:.94rem;font-weight:600;width:100%;appearance:textfield;-moz-appearance:textfield}
+.ra-counter input::-webkit-inner-spin-button,.ra-counter input::-webkit-outer-spin-button{appearance:none;margin:0}
+.ra-counter:focus-within{border-color:#5062d7;box-shadow:0 0 0 2px #5062d726}
+.ra-rowcost{text-align:right;color:#7d8ba3}
+.ra-footer{padding:14px 23px 16px;background:#f7f9fe;border-top:1px solid #dce4f3}
+.ra-total{font-size:.95rem;font-weight:650}
+.ra-total b{color:#2e41b4;font-size:1.18rem}
+.ra-bottom{margin-top:10px}
+.ra-bottom .btn{white-space:nowrap}
+@media(max-width:705px){
+ .ra-context{padding:11px 14px;align-items:flex-start}
+ .ra-nav{padding:0 14px 10px;flex-wrap:wrap;max-height:106px;overflow:auto;flex-shrink:0}
+ .ra-nav .btn{flex-shrink:0;white-space:nowrap;min-height:32px}
+ .ra-line{grid-template-columns:minmax(0,1fr) 124px;padding:11px 7px;gap:4px 9px}
+ .ra-desc{grid-column:1/-1}
+ .ra-rowcost{grid-row:2;grid-column:1;text-align:left}
+ .ra-counter{grid-row:2;grid-column:2}
+ .ra-list{padding:0 7px 6px 10px;scrollbar-gutter:auto}
+ .ra-footer{padding:10px 13px}
+ .ra-single{grid-template-columns:19px minmax(0,1fr);gap:4px 9px}
+ .ra-single strong{grid-column:2}
+ .ra-used{display:grid;grid-template-columns:1fr 32px;gap:4px 8px}
+ .ra-used strong{grid-column:1}
+ .ra-used .iconbtn{grid-row:1/3;grid-column:2}
+ .ra-total{flex-wrap:wrap;gap:5px}
+ .ra-dialog .ra-bottom .btn{padding:6px 10px;font-size:.8rem}
+ .ra-bottom{gap:6px}
+ .ra-panel .ra-top .btn{flex:1 1 100%}
+}
+@media(max-height:540px){.modal:has(.ra-dialog){overflow:auto}.ra-dialog{max-height:none}.ra-list{max-height:270px}}
+
 </style></head>
 <body><header class="appbar" id="appbar"></header><main class="frame" id="content"></main>
 <dialog class="modal" id="modal" aria-labelledby="modal-title"><div class="modal-head"><h2 id="modal-title"></h2><button type="button" class="iconbtn" data-act="close" aria-label="Đóng" title="Đóng"><span aria-hidden="true" style="font-size:24px">×</span></button></div><div class="modal-body" id="modal-body"></div></dialog>
@@ -606,9 +667,88 @@ const SERVICE_TYPES = {
  consult:{name:"Tư vấn xây dựng hồ sơ nghiệp vụ",price:20000000,training:false,unit:"gói"},
  service:{name:"Tư vấn triển khai theo phạm vi",price:null,training:false,unit:"gói"}
 };
+
+// Đơn giá tài nguyên lẻ trên MISA Store. Đối chiếu ngày 14/12/2026, pid 491, 419, 406 và 701.
+// Hồ sơ chỉ lưu mã tài nguyên và số gói. Giá, đơn vị và chu kỳ lấy từ danh mục.
+const comboNames={hr:"AMIS HRM",workspace:"Văn phòng số",finance:"Tài chính kế toán",finance360:"MISA Finance 360"};
+const isCombo=l=>!!l&&Object.hasOwn(comboNames,l.product);
+const comboExtraProducts={hr:["goal","review","dn457"],workspace:["dn416","dn415","dn413","dn414","dn417"],finance:["dn505","dn418","dn675","dn714"],finance360:["dn505","dn418","dn675","dn714"]};
+const bundleOptions=new Map();
+function resourceCatalog(l){
+ if(!isCombo(l))return [];
+ const cacheKey=l.product+"/"+l.plan;
+ if(bundleOptions.has(cacheKey))return bundleOptions.get(cacheKey);
+ const options=[],pro=l.plan==="Professional";
+ const add=(code,group,name,pack,unit,price,once=false,sku="")=>options.push({code,group,name,pack,unit,price,once,sku});
+ const user=(key,name,price)=>add(key,"Người dùng","AMIS "+name,10,"người dùng",price);
+ if(l.product==="hr"){
+  user("record","Thông tin nhân sự",1400000);user("time","Chấm công",1700000);user("salary","Tiền lương",1700000);
+  user("tax","Thuế TNCN",80000);user("insurance","BHXH",80000);
+  if(pro){user("goal","Mục tiêu",2300000);user("review","Đánh giá",2300000);}
+  for(const [key,name,price] of [["record","Thông tin nhân sự",320000],["time","Chấm công",380000],["salary","Tiền lương",380000]]){
+   add(key+"Profile","Hồ sơ nhân viên","AMIS "+name,10,"hồ sơ",price);
+  }
+ }else if(l.product==="workspace"){
+  user("task","Công việc",5400000);user("process","Quy trình",6000000);
+  if(pro){user("meeting","Phòng họp",1200000);user("office","Văn thư",1500000);}
+  for(const [n,fee] of [[300,1500000],[500,2300000],[1000,4000000],[3000,10800000],[5000,16000000],[10000,30000000]]){
+   add("sign"+n,"Tài liệu ký","AMIS WeSign",n,"tài liệu ký",fee,true,"WeS-"+dol(n));
+  }
+  add("sms","SMS và xác thực","Tin nhắn SMS",1,"SMS",1100,true);
+  for(const [type,fee] of [["B2B",499000],["B2C",299000]])add("cert"+type,"SMS và xác thực","Chứng thực hợp đồng "+type,100,"lượt",fee,true);
+  add("ekyc","SMS và xác thực","Xác thực người ký bằng eKYC",300,"lượt",1000000,true);
+ }else{
+  const idx=tierNames.indexOf(l.plan);
+  if(idx<0)return [];
+  const plus=l.product==="finance360";
+  add("accountUser","Người dùng và chi nhánh","AMIS Kế toán",1,"người dùng",[1050000,1350000,1750000,2150000,2550000][idx]);
+  if(idx>0)add("branch","Người dùng và chi nhánh","AMIS Kế toán",1,"chi nhánh",[0,1950000,2450000,2950000,2950000][idx]);
+  const series=(prefix,group,name,unit,pairs)=>{for(const [n,k] of pairs)add(prefix+n,group,name,n,unit,k*1000,true,prefix+"-"+dol(n));};
+  const invoices=[[300,450],[500,650],[1000,1050],[2000,1550],[5000,3150],[10000,5250],[20000,9150],[50000,19950],[100000,32000],[200000,60000],[300000,84000],[500000,125000]];
+  const tickets=[[10000,3050],[20000,5650],[50000,11650],[100000,19950],[200000,33950],[500000,74950],[1000000,129950]];
+  series("MEIR","Hóa đơn đầu ra","Hóa đơn điện tử đầu ra","hóa đơn",plus?invoices:invoices.slice(0,6));
+  series("MEIX","Hóa đơn đầu vào","Xử lý hóa đơn đầu vào","lượt xử lý",[[300,390],[1000,690],[2000,1190],[5000,2490],[10000,4490],[20000,7990],[50000,17490],[100000,30990]]);
+  add("extraYear","Hóa đơn đầu vào","Gia hạn xử lý hóa đơn đầu vào",1,"năm",500000,true);
+  series("MEIMTT","Máy tính tiền","Hóa đơn từ máy tính tiền","hóa đơn",[[300,250],[500,350],[1000,550],[2000,850],[5000,1950],...tickets]);
+  series("MEIVE","Vé điện tử","Vé điện tử","vé",tickets);
+  series("MEIXD","Xăng dầu","Hóa đơn bán lẻ xăng dầu","hóa đơn",[[50000,3750],[100000,6500],[300000,16500],[500000,22500],[1000000,43000],[3000000,120000]]);
+  if(plus)add("bank","Ngân hàng","Giao dịch ngân hàng điện tử",50,"giao dịch",59000,true);
+ }
+ bundleOptions.set(cacheKey,options);
+ return options;
+}
+function readResources(l){
+ const saved=l.resources||{},out={};
+ for(const a of resourceCatalog(l)){
+  const n=saved[a.code];if(Number.isSafeInteger(n)&&n>0&&n<=100000)out[a.code]=n;
+ }
+ return out;
+}
+function selectedResources(l){
+ if(!l.resources||!isCombo(l))return [];
+ const saved=readResources(l);
+ return resourceCatalog(l).filter(a=>saved[a.code]).map(a=>({...a,qty:saved[a.code],amount:a.price*saved[a.code]}));
+}
+const resourcesCost=(items,years=1)=>sumOf(items.map(a=>a.amount*(a.once?1:years)));
+const packText=(a,n=1)=>dol(a.pack*n)+" "+a.unit;
+const resourceCaption=a=>a.name+(a.sku?" · "+a.sku:"")+" · "+packText(a,a.qty);
+const resourceScope=w=>w.retail?.length?"Mua thêm riêng: "+w.retail.map(resourceCaption).join(", ")+".":"";
+function resourceQuote(l,row){
+ if(!isCombo(l))return "";
+ return selectedResources(l).map(a=>row(a.name+(a.sku?" · "+a.sku:"")+" · Mua thêm",comboNames[l.product]+" "+l.plan+" · "+packText(a,a.qty)+(a.qty>1?" ("+dol(a.qty)+" × "+packText(a)+")":""),a.qty,a.code==="sms"?"SMS":a.code==="extraYear"?"Năm":a.once?"Gói":"Gói / năm",a.price,a.amount)).join("");
+}
+function availableSingles(s,l){
+ const assigned=new Set(s.lines.flatMap(modulesForLine));
+ return (comboExtraProducts[l.product]||[]).filter(k=>!assigned.has(k)).map(k=>CATALOG[k]);
+}
+function incompatibleItems(l,plan){
+ const allowed=new Set(resourceCatalog({...l,plan}).map(a=>a.code));
+ return selectedResources(l).filter(a=>!allowed.has(a.code));
+}
+
 function newLine(id) {
  const prod=CATALOG[id], p=prod.plans[0];
- return {id:uid(),product:id,plan:p.name,users:p.base,profiles:0,branches:0,customName:"",customPrice:null,spec:""};
+ return {id:uid(),product:id,plan:p.name,resources:{},users:p.base,profiles:0,branches:0,customName:"",customPrice:null,spec:""};
 }
 function lineInfo(l) {
  const prod=CATALOG[l.product],p=prod.plans.find(a=>a.name===l.plan)||prod.plans[0];
@@ -628,7 +768,7 @@ function lineInfo(l) {
  const n=prod.id==="custom" ? trim(l.customName,110)||"Phân hệ theo báo giá riêng" : prod.name;
  const q=isCustom?(trim(l.spec,240)||"Theo cấu hình báo giá"):p.monthly?p.scope:(users>quota?users:quota)+" "+prod.unit+(prod.profilePrice&&l.profiles?" · mua riêng "+int(l.profiles,10000)*10+" hồ sơ":"")+(p.branch&&l.branches?" · thêm "+int(l.branches,10000)+" chi nhánh":"");
  const unpriced=base===null||unsupported||(prod.id==="custom"&&!trim(l.customName));
- return {prod,p,base,blocks,quota,extra,profileCost,branchCost,sum,name:n,scope:q,unpriced,
+ return {prod,p,base,blocks,quota,extra,profileCost,branchCost,sum,name:n,scope:q,retail:selectedResources(l),unpriced,
     needStore:!isCustom&&((prod.storeCheck&&!p.monthly&&(blocks>0||profileCost>0))||(prod.volume&&((quota-p.base)>=prod.volume||profileCost>0))),modules:p.modules||[prod.id==="custom"?n.toLocaleLowerCase("vi"):prod.id]};
 }
 const countModules = s => new Set(s.lines.flatMap(l=>lineInfo(l).modules)).size;
@@ -637,7 +777,7 @@ const sumOf = list => list.reduce((a,b)=>a+b,0);
 function listedAmount(l,years){
  const w=lineInfo(l);
  if(w.prod.configured){if(w.p.period==="once")return w.sum;if(Number(w.p.period)>1)return w.sum*Math.ceil(years/Number(w.p.period));}
- return w.sum*(w.prod.manual&&l.cycle==="once"?1:years);
+ return w.sum*(w.prod.manual&&l.cycle==="once"?1:years)+resourcesCost(w.retail||[],years);
 }
 function storeFees(s,years){
  const fees=new Map();
@@ -652,7 +792,7 @@ function defaultStoreAmount(l,years) {
  const remaining=info.prod.renew?1-info.prod.renew/100:1;
  if(info.prod.configured)return listedAmount(l,years);
  if(l.cycle==="once"&&info.prod.manual)return info.sum;
- return info.sum+Math.round(info.sum*remaining)*(years-1);
+ return info.sum+Math.round(info.sum*remaining)*(years-1)+resourcesCost(info.retail||[],years);
 }
 function defaultTerms() {return {years:3,gift:0,software:0,training:0,store:null,storeNote:""};}
 function calculate(s,t) {
@@ -854,7 +994,7 @@ function readProject(raw) {
  s.lines=keepArray(raw.lines,60,l=>{
   if(!Object.hasOwn(CATALOG,l.product))throw Error("Hồ sơ chứa phân hệ chưa có trong danh mục doanh nghiệp.");
   const p=CATALOG[l.product];if(p.id==="oneai"&&!p.plans.some(o=>o.name===l.plan)&&p.plans.some(o=>o.name==="Theo tháng · "+l.plan))l={...l,plan:"Theo tháng · "+l.plan};if(!p.plans.some(o=>o.name===l.plan))throw Error("Gói sản phẩm trong hồ sơ chưa có trong danh mục.");
-  return {id:trim(l.id,80)||uid(),product:l.product,plan:l.plan,users:int(l.users,100000,1),profiles:int(l.profiles,10000),branches:int(l.branches,10000),customName:trim(l.customName,110),customPrice:optionalMoney(l.customPrice),quantity:int(l.quantity||1,100000,1),cycle:l.cycle==="once"?"once":"year",spec:trim(l.spec,240)}});
+  return {id:trim(l.id,80)||uid(),product:l.product,plan:l.plan,resources:readResources(l),users:int(l.users,100000,1),profiles:int(l.profiles,10000),branches:int(l.branches,10000),customName:trim(l.customName,110),customPrice:optionalMoney(l.customPrice),quantity:int(l.quantity||1,100000,1),cycle:l.cycle==="once"?"once":"year",spec:trim(l.spec,240)}});
  s.services=keepArray(raw.services,45,v=>{if(!Object.hasOwn(SERVICE_TYPES,v.type))throw Error("Loại dịch vụ chưa được hỗ trợ.");return{id:trim(v.id,80)||uid(),type:v.type,description:trim(v.description,4000),name:trim(v.name,180),qty:int(v.qty,1000,1),price:optionalMoney(v.price)};});
  const validProduct=k=>typeof k==="string"&&Object.hasOwn(CATALOG,k)?k:"";
  s.cases=keepArray(raw.cases,200,u=>{
@@ -949,7 +1089,7 @@ function quoteItem(l,years=1){
 function quoteDetailTable(s){
  const v=calculate(s,{...defaultTerms(),years:1});let i=0;
  const row=(name,desc,qty,unit,price,amount)=>`<tr><td class="ordinal">${++i}</td><td><b>${enc(name)}</b><small>${para(desc)}</small></td><td class="n">${qty}</td><td>${enc(unit)}</td><td class="n">${price===null?"Chờ giá":money(price)}</td><td class="n"><b>${price===null?"Chờ giá":money(amount)}</b></td></tr>`;
- const software=s.lines.map(l=>{const r=quoteItem(l);return row(r.w.name+" · "+r.w.p.name,r.w.scope+(!r.w.prod.manual&&r.w.p.scope&&!r.w.prod.configured&&!r.w.p.monthly?"\n"+r.w.p.scope:"")+(r.w.blocks?"\nĐã gồm "+r.w.blocks+" gói tài nguyên mua thêm.":""),r.qty,r.unit,r.w.unpriced?null:r.price,r.amount);}).join("")+storeFees(s,1).map(f=>row(f.name,"Khoản phí kèm theo cấu hình trên Store.",1,"Kỳ cơ sở",f.amount,f.amount)).join("");
+ const software=s.lines.map(l=>{const r=quoteItem(l);return row(r.w.name+" · "+r.w.p.name,r.w.scope+(!r.w.prod.manual&&r.w.p.scope&&!r.w.prod.configured&&!r.w.p.monthly?"\n"+r.w.p.scope:"")+(r.w.blocks?"\nĐã gồm "+r.w.blocks+" gói tài nguyên mua thêm.":""),r.qty,r.unit,r.w.unpriced?null:r.price,r.amount-resourcesCost(r.w.retail||[]))+resourceQuote(l,row);}).join("")+storeFees(s,1).map(f=>row(f.name,"Khoản phí kèm theo cấu hình trên Store.",1,"Kỳ cơ sở",f.amount,f.amount)).join("");
  const services=s.services.map(r=>row(r.name,serviceDescription(r),r.qty,SERVICE_TYPES[r.type]?.unit||"Gói",r.price,(r.price||0)*r.qty)).join("");
  return `<div class="tabwrap"><table class="quote-table"><colgroup><col style="width:5%"><col style="width:43%"><col style="width:7%"><col style="width:10%"><col style="width:17%"><col style="width:18%"></colgroup><thead><tr><th>STT</th><th>Mô tả gói sản phẩm / dịch vụ</th><th class="n">SL</th><th>ĐVT</th><th class="n">Đơn giá</th><th class="n">Thành tiền</th></tr></thead><tbody><tr class="section-row"><th colspan="5">A. CHI PHÍ PHẦN MỀM</th><th class="n">${money(v.list)}</th></tr>${software}<tr class="section-row"><th colspan="5">B. DỊCH VỤ TƯ VẤN VÀ ĐÀO TẠO</th><th class="n">${money(v.training+v.service)}</th></tr>${services||'<tr><td colspan="6">Chưa đưa dịch vụ tư vấn / đào tạo vào cấu hình báo giá.</td></tr>'}<tr class="grand-row"><th colspan="5">TỔNG CỘNG (A + B) · TRƯỚC ƯU ĐÃI</th><th class="n">${money(v.list+v.training+v.service)}</th></tr></tbody></table></div><p class="notes">Cơ sở so sánh: 12 tháng sử dụng và dịch vụ tính một lần. Gói bán theo chu kỳ dài hơn được tính nguyên gói, thể hiện tại cột ĐVT. Tổng thanh toán từng kỳ hạn sau ưu đãi ở phần tiếp theo.</p>`;
 }
@@ -961,6 +1101,7 @@ function addonTable(s){
  if(w.p.block)add("Mua thêm "+w.p.block+" "+w.prod.unit,"Gói / năm",w.p.extra);
  if(w.prod.profilePrice)add("Mua thêm 10 hồ sơ","Gói / năm",w.prod.profilePrice);
  if(w.p.branch)add("Mua thêm 1 chi nhánh","Chi nhánh / năm",w.p.branch);
+ for(const a of w.retail||[])add(a.name+" · "+packText(a),a.code==="sms"?"SMS":a.code==="extraYear"?"Năm":a.once?"Gói":"Gói / năm",a.price);
  }
  return rows.length?`<div class="tabwrap"><table><thead><tr><th>STT</th><th>Tài nguyên mua thêm</th><th>ĐVT</th><th class="n">Đơn giá</th></tr></thead><tbody>${rows.map((r,i)=>`<tr><td>${i+1}</td><td><b>${enc(r[1])}</b><small>${enc(r[0])}</small></td><td>${enc(r[2])}</td><td class="n">${money(r[3])}</td></tr>`).join("")}</tbody></table></div><p class="notes">Đơn giá tham khảo theo gói đang chọn; các mục ở đây không tự cộng thêm vào tổng thanh toán.</p>`:'<p class="notes">Tài nguyên mở rộng được xác định theo cấu hình và báo giá bổ sung tại thời điểm phát sinh nhu cầu.</p>';
 }
@@ -975,7 +1116,7 @@ function docReport(s,type,preview=false){
  const cover=q?chapter("trang-bia","quote-cover",`<div class="quote-letterhead">${logo}<div><b>${enc(s.sellerName||DEFAULT_QUOTE.sellerName)}</b>${s.sellerAddress?`<p>${enc(s.sellerAddress)}</p>`:""}${s.sellerTax?`<p>Mã số thuế: ${enc(s.sellerTax)}</p>`:""}</div></div><div class="quote-heading"><div class="over">PHƯƠNG ÁN ĐẦU TƯ</div><h1>BÁO GIÁ TRIỂN KHAI<br><span>NỀN TẢNG QUẢN TRỊ DOANH NGHIỆP MISA AMIS</span></h1></div>${metadata}<div class="recipient"><b>Kính gửi: ${enc(org)}</b>${s.contact?`<p>${enc(s.contact)}</p>`:""}${s.clientTax?`<p>Mã số thuế: ${enc(s.clientTax)}</p>`:""}${s.clientAddress?`<p>${enc(s.clientAddress)}</p>`:""}</div><p class="section-intro">${para(s.quoteIntro||DEFAULT_QUOTE.quoteIntro)}</p>`):chapter("trang-bia","cover",`<div class="cover-brand">${logo}<span>HỒ SƠ TƯ VẤN · MISA AMIS</span></div><div class="cover-grid"><div><div class="over">Lộ trình quản trị doanh nghiệp số</div><h1>Đề án<br>chuyển đổi số<span class="title-dot">.</span></h1><p class="cover-client">${enc(org)}</p><p class="cover-sub">${enc(s.executive||s.purpose||"Kết nối bài toán quản trị với phương án ứng dụng và kế hoạch triển khai phù hợp cho doanh nghiệp.")}</p></div><aside class="cover-plan"><span class="over">TỪ MỤC TIÊU ĐẾN THỰC THI</span><div><b>01</b><p>Xác định ưu tiên<small>Hiện trạng · mục tiêu · ưu tiên</small></p></div><div><b>02</b><p>Thiết kế giải pháp<small>Phân hệ · nghiệp vụ · dữ liệu</small></p></div><div><b>03</b><p>Phân công và bàn giao<small>Đầu mối · tiến độ · bàn giao</small></p></div><footer><span>${s.cases.length}<small>Bài toán</small></span><span>${lines.length}<small>Hạng mục</small></span><span>${s.roadmap.length}<small>Mốc triển khai</small></span></footer></aside></div>${metadata}`);
  const pairs=(raw)=>raw.split("\n").filter(x=>x.trim()).map(x=>{const n=x.indexOf("|");return n<0?[x.trim(),""]:[x.slice(0,n).trim(),x.slice(n+1).trim()];});
  const intro=chapter("gioi-thieu","intro-chapter",head("01 / ĐỐI TÁC TRIỂN KHAI",s.misaTitle||MISA_PROFILE.title)+`<div class="intro-grid"><div><p class="lead">${para(s.misaIntro??MISA_PROFILE.intro)}</p><div class="values">${["Tin cậy","Tiện ích","Tận tình"].map((x,i)=>`<span><i>0${i+1}</i>${x}</span>`).join("")}</div></div><div class="company-facts">${pairs(s.misaFacts??MISA_PROFILE.facts).slice(0,6).map(([n,d])=>`<div><strong>${enc(n)}</strong><p>${enc(d)}</p></div>`).join("")}</div></div><div class="pillars"><article><span>01</span><h3>Tài chính – Kế toán</h3><p>Quản lý tài chính, sổ sách và dữ liệu phục vụ điều hành.</p></article><article><span>02</span><h3>Marketing – Bán hàng</h3><p>Theo dõi khách hàng, hoạt động kinh doanh và cơ hội bán hàng.</p></article><article><span>03</span><h3>Quản trị nhân sự</h3><p>Tổ chức hồ sơ, chấm công, tiền lương và nghiệp vụ nhân sự.</p></article><article><span>04</span><h3>Quản lý – Điều hành</h3><p>Phối hợp công việc và luân chuyển hồ sơ giữa các bộ phận.</p></article></div><div class="benefit-grid">${pairs(s.misaBenefits??MISA_PROFILE.benefits).slice(0,6).map(([n,d])=>`<article><h3>${enc(n)}</h3><p>${enc(d)}</p></article>`).join("")}</div><p class="source-note">Tìm hiểu thêm về <a href="https://www.misa.vn/cong-ty/" target="_blank" rel="noopener noreferrer">MISA</a> · <a href="https://amis.misa.vn/gioi-thieu-misa-amis/" target="_blank" rel="noopener noreferrer">MISA AMIS</a>.</p>`);
- const context=chapter("tong-quan","",head("02 / TỔNG QUAN ĐỀ XUẤT","Hiện trạng và mục tiêu triển khai")+`<div class="client-strip"><b>${enc(org)}</b><span>${enc(s.sector||"Ngành hoạt động: đang khảo sát")}</span>${s.size?`<span>${enc(s.size)}${/^[0-9., ]+$/.test(s.size)?" nhân sự":""}</span>`:""}</div><div class="cols"><article class="context-card"><span class="tag">HIỆN TRẠNG</span><h3>Điểm vướng cần giải quyết</h3><p>${para(s.pain||"Khảo sát cách vận hành, dữ liệu và các điểm bàn giao giữa phòng ban để xác định ưu tiên.")}</p></article><article class="context-card target"><span class="tag">MỤC TIÊU</span><h3>Kết quả doanh nghiệp hướng tới</h3><p>${para(s.purpose||"Thống nhất mục tiêu, phạm vi và cách đo lường với đầu mối nghiệp vụ.")}</p></article></div>${s.executive?`<div class="executive-note"><b>Định hướng đề xuất</b><p>${para(s.executive)}</p></div>`:""}<h3 class="label">Phạm vi sản phẩm & cấu hình</h3><div class="solutions">${lines.map(w=>`<article class="solution-card"><small>${enc(w.prod.group)}</small><h3>${enc(w.name)}</h3><p>${enc(describeProduct(w))}</p><div><b>${enc(w.p.name)}</b><span>${enc(w.scope)}${w.p.scope&&!w.prod.configured&&!w.p.monthly?" · "+enc(w.p.scope):""}</span></div></article>`).join("")||'<p class="notes">Danh sách phân hệ được thống nhất sau khảo sát.</p>'}</div>`);
+ const context=chapter("tong-quan","",head("02 / TỔNG QUAN ĐỀ XUẤT","Hiện trạng và mục tiêu triển khai")+`<div class="client-strip"><b>${enc(org)}</b><span>${enc(s.sector||"Ngành hoạt động: đang khảo sát")}</span>${s.size?`<span>${enc(s.size)}${/^[0-9., ]+$/.test(s.size)?" nhân sự":""}</span>`:""}</div><div class="cols"><article class="context-card"><span class="tag">HIỆN TRẠNG</span><h3>Điểm vướng cần giải quyết</h3><p>${para(s.pain||"Khảo sát cách vận hành, dữ liệu và các điểm bàn giao giữa phòng ban để xác định ưu tiên.")}</p></article><article class="context-card target"><span class="tag">MỤC TIÊU</span><h3>Kết quả doanh nghiệp hướng tới</h3><p>${para(s.purpose||"Thống nhất mục tiêu, phạm vi và cách đo lường với đầu mối nghiệp vụ.")}</p></article></div>${s.executive?`<div class="executive-note"><b>Định hướng đề xuất</b><p>${para(s.executive)}</p></div>`:""}<h3 class="label">Phạm vi sản phẩm & cấu hình</h3><div class="solutions">${lines.map(w=>`<article class="solution-card"><small>${enc(w.prod.group)}</small><h3>${enc(w.name)}</h3><p>${enc(describeProduct(w))}</p><div><b>${enc(w.p.name)}</b><span>${enc(w.scope)}${w.p.scope&&!w.prod.configured&&!w.p.monthly?" · "+enc(w.p.scope):""}${w.retail?.length?"<br>"+enc(resourceScope(w)):""}</span></div></article>`).join("")||'<p class="notes">Danh sách phân hệ được thống nhất sau khảo sát.</p>'}</div>`);
  const mapping=chapter("bai-toan","",head("03 / BÀI TOÁN & GIẢI PHÁP","Đối chiếu bài toán và giải pháp","Mỗi bài toán gắn với phân hệ, cách áp dụng và kết quả cần kiểm tra.")+`<div class="tabwrap"><table class="mapping-table"><thead><tr><th>Bài toán của doanh nghiệp</th><th>Giải pháp trên MISA AMIS</th><th>Kết quả & chỉ số theo dõi</th></tr></thead><tbody>${s.cases.map((c,i)=>`<tr><td><span class="case-ref">BT ${String(i+1).padStart(2,"0")}</span><h3><a href="#nghiep-vu-${i+1}">${enc(c.title||"Nghiệp vụ cần khảo sát")}</a></h3><p>${para(c.before||"Cần bổ sung ghi nhận khảo sát.")}</p><small>${enc(c.owner)}${c.priority?" · "+enc(c.priority):""}</small></td><td><div class="module-tags">${caseModules(c).map(id=>`<span>${enc(CATALOG[id].name)}</span>`).join("")}</div><p>${para(c.solution||"Áp dụng theo phương án nghiệp vụ chi tiết bên dưới.")}</p><span class="state">${enc(c.response||"Đề xuất áp dụng")}</span></td><td><p>${para(c.result||c.goal||"Thống nhất đầu ra khi chốt phạm vi.")}</p>${c.kpi?`<div class="kpi"><b>Chỉ số</b>${para(c.kpi)}</div>`:""}</td></tr>`).join("")||'<tr><td colspan="3">Hai bên sẽ xác định nghiệp vụ ưu tiên và đầu ra trong buổi khảo sát.</td></tr>'}</tbody></table></div>`);
  const quoted=new Set(s.lines.flatMap(l=>[l.product,...modulesForLine(l)]));
  const cases=s.cases.map((c,i)=>chapter("nghiep-vu-"+(i+1),"case-chapter",head("04 / NGHIỆP VỤ · "+String(i+1).padStart(2,"0"),c.title||"Phương án ứng dụng")+`<div class="case-meta"><span>${enc(c.owner||"Đầu mối nghiệp vụ")}</span><span>${enc(c.priority||"Ưu tiên 1")}</span><span>${enc(c.response||"Đề xuất áp dụng")}</span></div><div class="module-tags">${caseModules(c).map(id=>`<span>${enc(CATALOG[id].name)}${quoted.has(id)?"":" · đề xuất bổ sung"}</span>`).join("")}</div><div class="cols case-context"><article><h3>Bài toán & ảnh hưởng</h3><p>${para(c.before||"Bổ sung hiện trạng trong buổi khảo sát.")}</p>${c.impact?`<p class="impact">${para(c.impact)}</p>`:""}</article><article class="target"><h3>Giải pháp tương ứng</h3><p>${para(c.solution||"Thiết kế phương án cấu hình theo quy trình thống nhất.")}</p>${c.goal?`<p><b>Mục tiêu:</b> ${para(c.goal)}</p>`:""}</article></div>${c.topic?`<p class="topic"><b>Nghiệp vụ:</b> ${enc(c.topic)}</p>`:""}<div class="io-grid"><div><span class="tag">DỮ LIỆU ĐẦU VÀO</span><p>${para(c.input||"Biểu mẫu, dữ liệu và vai trò được xác nhận khi khảo sát.")}</p></div><div><span class="tag">KẾT QUẢ BÀN GIAO</span><p>${para(c.result||"Đầu ra theo phạm vi thống nhất.")}</p></div></div><h3 class="label">Phương án ứng dụng trên MISA AMIS</h3>${workflowSteps((c.steps||"").split(/\s*(?:→|->|\n)\s*/).filter(Boolean))}${(c.pictures||[]).map(p=>`<figure class="case-figure"><img class="casepic" src="${enc(p.src)}" alt="${enc(p.caption||c.title)}"><figcaption>${enc(p.caption)}</figcaption></figure>`).join("")}<div class="acceptance-grid"><div><h4>Tiêu chí kiểm tra / nghiệm thu</h4><p>${para(c.acceptance||"Đầu mối nghiệp vụ kiểm tra và xác nhận kết quả tình huống mẫu.")}</p></div><div><h4>Chỉ số theo dõi</h4><p>${para(c.kpi||"Hai bên xác định chỉ số và mức mục tiêu sau khảo sát.")}</p></div></div>${c.assumptions?`<p class="scope-note"><b>Điều kiện áp dụng:</b> ${para(c.assumptions)}</p>`:""}`));
@@ -1015,7 +1156,7 @@ function trackDocument(s,method){
 }
 function summaryOf(s){
  const t=activeTerm(s),v=calculate(s,t),m=s.track||readTrack();
- return {id:s.id,ref:s.ref,client:s.client,author:s.author,issued:s.issued,expiry:s.expiry,createdAt:m.createdAt,updatedAt:m.updatedAt,exportedAt:m.exportedAt,exportType:m.exportType,stage:m.stage,follow:m.follow,sent:m.sent,years:v.years,months:v.months,total:v.errors.length?null:v.total,discount:v.errors.length?null:totalDiscount(v),products:[...new Set(s.lines.map(l=>lineInfo(l).name))].join(", ")};
+ return {id:s.id,ref:s.ref,client:s.client,author:s.author,issued:s.issued,expiry:s.expiry,createdAt:m.createdAt,updatedAt:m.updatedAt,exportedAt:m.exportedAt,exportType:m.exportType,stage:m.stage,follow:m.follow,sent:m.sent,years:v.years,months:v.months,total:v.errors.length?null:v.total,discount:v.errors.length?null:totalDiscount(v),products:[...new Set(s.lines.flatMap(l=>[lineInfo(l).name,...selectedResources(l).map(resourceCaption)]))].join(", ")};
 }
 function readSummary(v){
  if(!v||typeof v!=="object"||!trim(v.id,100)||!trim(v.client,180)||!trim(v.author,180))throw Error("Dữ liệu báo giá chưa đủ thông tin.");
@@ -1394,14 +1535,127 @@ function workView(){
 function clientForm(){
  return `<div class="panel-head"><div><h2>Thông tin khách hàng</h2><p class="help hsub">Thông tin này xuất hiện trên bìa đề án và báo giá.</p></div>${S.demo?pill("Mẫu","grey"):""}</div><div class="fieldgrid">${field("Tên doanh nghiệp","client",S.client,{full:true,placeholder:"Tên pháp nhân của khách hàng"})}${field("Mã số thuế khách hàng","clientTax",S.clientTax)}${field("Địa chỉ khách hàng","clientAddress",S.clientAddress,{limit:600})}${field("Ngành hoạt động","sector",S.sector,{options:[["","Chọn ngành"],...sectors]})}${field("Quy mô nhân sự","size",S.size,{placeholder:"Ví dụ 80"})}${field("Kính gửi","contact",S.contact,{placeholder:"Ban Giám đốc hoặc người nhận"})}${field("Mã báo giá","ref",S.ref)}${field("Người phụ trách tư vấn","author",S.author)}${field("Điện thoại / email tư vấn","authorContact",S.authorContact)}${field("Ngày lập","issued",S.issued,{type:"date"})}${field("Hiệu lực đến","expiry",S.expiry,{type:"date"})}</div><div class="sectionfoot">${btn("tab:products","Chọn giải pháp","layers","primary small")}${btn("preview:quote","Xem báo giá","eye","small")}</div>`;
 }
+
+// Chỉnh trên bản tạm để nút Hủy giữ nguyên cả cấu hình và ưu đãi đã nhập.
+let retailDraft=null;
+const amountForPack=a=>money(a.price)+(a.code==="sms"?" / SMS":a.code==="extraYear"?" / năm mua thêm":a.once?" / gói":" / gói / năm");
+function retailPanel(l,index,w){
+ if(!isCombo(l))return "";
+ const items=w.retail,hr=l.product==="hr",office=l.product==="workspace";
+ const hint=hr?"Mua riêng người dùng hoặc hồ sơ cho từng phần mềm.":office?"Mua riêng người dùng từng phần mềm hoặc bổ sung tài liệu ký, SMS, xác thực.":"Bổ sung người dùng, chi nhánh và các gói tài nguyên theo nhu cầu.";
+ const list=items.map(a=>`<div class="ra-used"><span><b>${enc(a.name)}</b><small>${dol(a.qty)} × ${enc(packText(a))} · ${a.once?"một lần":"hằng năm"}</small></span><strong>${money(a.amount)}</strong>${ibtn("retail-delete:"+index+":"+a.code,"Bỏ "+a.name+" · "+packText(a),"trash")}</div>`).join("");
+ const misc=items.filter(a=>a.once),annual=items.filter(a=>!a.once);
+ const totals=items.length?`<div class="ra-breakdown"><span>Tổng cấu hình trước ưu đãi</span><strong>${money(w.sum+resourcesCost(annual))} / năm${misc.length?" + "+money(resourcesCost(misc))+" một lần":""}</strong></div>`:"";
+ const overlap=modulesForLine(l).filter(k=>S.lines.some(v=>v!==l&&v.product===k)).map(k=>CATALOG[k].name);
+ return `<section class="ra-panel" id="ra-panel-${index}"><div class="ra-top"><div><b>${items.length?"Đã chọn "+items.length+" mục mua lẻ":"Bổ sung theo từng sản phẩm"}</b><p>${hint}</p></div>${btn("retail-open:"+index,"Mua thêm sản phẩm lẻ","plus","small")}</div>${list}${totals}${overlap.length?'<p class="ra-warn">Đã có trong combo và được chọn riêng ở hồ sơ này: '+enc(overlap.join(", "))+'. Kiểm tra số lượng để tránh tính trùng.</p>':""}</section>`;
+}
+function startRetail(index){
+ const l=S.lines[index];if(!isCombo(l))return;
+ const choices=resourceCatalog(l),groups=[...new Set(choices.map(a=>a.group))],singles=availableSingles(S,l);
+ if(singles.length)groups.push("Phân hệ ngoài gói");
+ retailDraft={l,index,plan:l.plan,choices,groups,singles,values:readResources(l),more:new Set(),group:0};
+ modal("Mua thêm sản phẩm lẻ",`<div class="ra-dialog">
+ <div class="ra-context"><div><strong>${enc(comboNames[l.product])} · ${enc(l.plan)}</strong><p>Chọn số gói mua thêm. Các mục đã chọn được giữ khi đổi nhóm.</p></div>${external(source(CATALOG[l.product]),"MISA Store")}</div>
+ <div class="ra-nav" id="ra-nav"></div>
+ <div id="ra-list" class="ra-list"></div>
+ <div class="ra-footer"><div aria-live="polite" id="ra-estimate"></div>
+ <div class="ra-bottom">${btn("retail-reset","Bỏ chọn tất cả","","small ghost")}<div class="actions">${btn("close","Hủy","","small")}${btn("retail-apply","Áp dụng","","small primary")}</div></div></div></div>`,true);
+ drawRetail();
+}
+function drawRetail(){
+ const d=retailDraft,group=d.groups[d.group];
+ $("ra-nav").innerHTML=d.groups.map((g,i)=>btn("retail-tab:"+i,g,"","small "+(i===d.group?"active":""),'aria-pressed="'+(i===d.group)+'"')).join("");
+ if(group==="Phân hệ ngoài gói"){
+  $("ra-list").innerHTML='<p class="help">Thêm phân hệ chưa có trong combo thành dòng riêng. Chọn gói và số lượng của từng phân hệ ở phần Giải pháp sau khi áp dụng.</p>'+d.singles.map(p=>`<label class="ra-single"><input type="checkbox" data-retail-product="${enc(p.id)}" ${d.more.has(p.id)?"checked":""}><span><b>${enc(p.name)}</b><small>${enc(p.plans[0].name)} · ${enc(p.plans[0].scope||p.plans[0].base+" "+p.unit)}</small></span><strong>${enc(planPrice(p.plans[0]))}</strong></label>`).join("");
+ }else{
+  $("ra-list").innerHTML=d.choices.filter(a=>a.group===group).map(a=>{
+   const q=d.values[a.code]||0,tag=a.name+" · "+packText(a);
+   return `<div class="ra-line" id="ra-line-${a.code}"><div class="ra-desc"><b>${enc(a.name)}${a.sku?" · "+enc(a.sku):""}</b><small>${enc(packText(a))} · ${enc(amountForPack(a))}</small></div>
+   <div class="ra-counter">${btn("retail-minus:"+a.code,"−","","small",'aria-label="Giảm '+enc(tag)+'"')}<input id="ra-q-${a.code}" type="number" min="0" step="1" max="100000" inputmode="numeric" data-retail="${a.code}" value="${q}" aria-label="Số lượng ${enc(tag)}">${btn("retail-plus:"+a.code,"+","","small",'aria-label="Tăng '+enc(tag)+'"')}</div>
+   <div class="ra-rowcost" id="ra-amount-${a.code}"></div></div>`;
+  }).join("");
+ }
+ $("ra-list").scrollTop=0;
+ $("ra-nav").querySelector(".active")?.scrollIntoView({block:"nearest",inline:"nearest"});
+ refreshRetail();
+}
+function refreshRetail(){
+ const d=retailDraft;
+ for(const a of d.choices){
+  const el=$("ra-line-"+a.code);if(!el)continue;
+  const n=d.values[a.code]||0;
+  el.classList.toggle("has-value",!!n);
+  el.querySelector('[data-act^="retail-minus"]').disabled=!n;
+  el.querySelector('[data-act^="retail-plus"]').disabled=n>=100000;
+  $("ra-amount-"+a.code).innerHTML=n?`<b>${money(n*a.price)}</b><small>+${enc(packText(a,n))}${a.once?"":" / năm"}</small>`:'<span>—</span>';
+ }
+ const list=selectedResources({...d.l,resources:d.values});
+ const yearly=resourcesCost(list.filter(a=>!a.once)),once=resourcesCost(list.filter(a=>a.once));
+ const extras=[...d.more].map(k=>newLine(k));
+ const cost=resourcesCost(list,activeTerm(S).years)+sumOf(extras.map(l=>listedAmount(l,activeTerm(S).years)))+sumOf(storeFees({lines:extras},activeTerm(S).years).map(f=>f.amount));
+ $("ra-estimate").innerHTML=`<div class="ra-total"><span>${list.length+d.more.size} mục mua thêm · ${activeTerm(S).years} năm</span><b>${money(cost)}</b></div><p>${[yearly?money(yearly)+" / năm":"",once?money(once)+" một lần":"",extras.length?extras.length+" phân hệ ngoài gói":""].filter(Boolean).join(" · ")}${cost?" · ":""}Chưa trừ ưu đãi.</p>`;
+}
+function setRetail(code,n,typing=false){
+ const d=retailDraft;if(!d?.choices.some(a=>a.code===code))return;
+ const q=int(n,100000);
+ if(q)d.values[code]=q;else delete d.values[code];
+ const el=$("ra-q-"+code);if(el&&(!typing||el.value!==""&&Number(el.value)!==q))el.value=q;
+ refreshRetail();
+}
+document.addEventListener("input",e=>{if(e.target.dataset.retail)setRetail(e.target.dataset.retail,e.target.value,true);});
+document.addEventListener("change",e=>{
+ const el=e.target;if(!retailDraft)return;
+ if(el.dataset.retail)setRetail(el.dataset.retail,el.value);
+ const k=el.dataset.retailProduct;
+ if(k&&retailDraft.singles.some(p=>p.id===k)){
+  if(el.checked)retailDraft.more.add(k);else retailDraft.more.delete(k);refreshRetail();
+ }
+});
+function saveRetail(index){
+ const had=S.terms.some(t=>optionalMoney(t.store)!==null);
+ wipeStore();mutated();retailDraft=null;
+ $("ra-panel-"+index)?.scrollIntoView({block:"nearest"});
+ toast(had?"Đã cập nhật cấu hình. Nhập lại tổng tiền sau ưu đãi Store cho từng kỳ hạn.":"Đã cập nhật sản phẩm mua thêm.");
+}
+function retailAction(cmd,id,num){
+ if(cmd==="retail-open")return startRetail(Number(id));
+ if(cmd==="retail-delete"){const line=S.lines[Number(id)];if(line?.resources&&Object.hasOwn(line.resources,num)){delete line.resources[num];saveRetail(Number(id));}return;}
+ if(cmd==="retail-change"){
+  const line=S.lines[Number(id)],target=CATALOG[line.product]?.plans[Number(num)];
+  if(!target||!isCombo(line))return;
+  line.resources=readResources({...line,plan:target.name});change("line."+id+".plan",target.name);closeModal();return;
+ }
+ const d=retailDraft;if(!d||d.l!==S.lines[d.index]||d.plan!==d.l.plan)return;
+ if(cmd==="retail-tab"){d.group=int(id,d.groups.length-1);drawRetail();return;}
+ if(cmd==="retail-plus"||cmd==="retail-minus")return setRetail(id,(d.values[id]||0)+(cmd==="retail-plus"?1:-1));
+ if(cmd==="retail-reset"){d.values={};d.more.clear();drawRetail();return;}
+ if(cmd==="retail-apply"){
+  const next=readResources({...d.l,resources:d.values});
+  const lines=availableSingles(S,d.l).filter(p=>d.more.has(p.id)).map(p=>newLine(p.id));
+  if(S.lines.length+lines.length>60&&lines.length)throw Error("Hồ sơ tối đa 60 dòng phần mềm. Hãy giảm số phân hệ ngoài gói.");
+  if(!lines.length&&JSON.stringify(readResources(d.l))===JSON.stringify(next)){closeModal();return;}
+  d.l.resources=next;
+  if(lines.length)S.lines.splice(d.index+1,0,...lines);
+  saveRetail(d.index);
+ }
+}
+function guardPlanChange(l,index,plan){
+ if(!isCombo(l)||l.plan===plan)return false;
+ const lost=incompatibleItems(l,plan);if(!lost.length)return false;
+ const target=CATALOG[l.product].plans.findIndex(p=>p.name===plan);
+ render();
+ modal("Đổi gói sản phẩm",`<p>Gói ${enc(plan)} không hỗ trợ các mục mua thêm sau</p><ul>${lost.map(a=>"<li>"+enc(resourceCaption(a))+"</li>").join("")}</ul><p class="help">Nếu đổi gói, các mục trên sẽ được bỏ khỏi báo giá. Các lựa chọn tương thích vẫn giữ nguyên.</p><div class="actions">${btn("close","Giữ gói hiện tại","","small")}${btn("retail-change:"+index+":"+target,"Đổi gói và bỏ các mục trên","","small primary")}</div>`);
+ return true;
+}
+
 function lineEditor(l,index){
  const w=lineInfo(l),p=w.prod,k="line."+index+".";
  if(p.configured)return `<div class="mini"><div class="linehead">${appicon(p)}<div><h3>${enc(p.name)}</h3><small>${enc(p.group)}</small></div>${ibtn("remove:lines:"+index,"Bỏ cấu hình","trash")}</div><div class="fieldgrid">${field("Gói và phạm vi",k+"plan",l.plan,{full:true,options:p.plans.map(a=>[a.name,a.name+" · "+planPrice(a)])})}${field("Số gói",k+"quantity",l.quantity||1,{type:"number",min:1,max:100000})}${field(w.p.currency==="USD"?"Đơn giá quy đổi VND/"+periodText(w.p):"Đơn giá cấu hình VND/"+periodText(w.p),k+"customPrice",l.customPrice,{type:"number",placeholder:w.p.currency==="USD"?"Nhập giá đã quy đổi":String(w.p.price??""),hint:planPrice(w.p)+" trên Store"})}</div><p class="help">${enc(w.p.scope)} ${Number(w.p.period)>1?"Kỳ hạn được làm tròn lên theo số gói nguyên chu kỳ.":""}</p>${external(source(p),"Đối chiếu gói trên Store")}</div>`;
- const expansion=w.p.block?`<span>${w.p.base} ${enc(p.unit)} cơ sở + ${w.blocks} gói mua thêm × ${w.p.block}.</span>`:p.manual?"":w.p.monthly?enc(w.scope):enc(w.p.base+" "+p.unit+" trong gói.");
- return `<div class="mini"><div class="linehead">${appicon(p)}<div><h3>${enc(w.name)}</h3><small class="muted">${enc(p.group)}</small></div>${ibtn("remove:lines:"+index,"Bỏ phân hệ","trash")}</div><div class="fieldgrid">${!p.manual?field("Gói sản phẩm",k+"plan",l.plan,{options:p.plans.map(a=>a.name)}):field("Phạm vi / cấu hình",k+"spec",l.spec,{placeholder:"Số user, tài nguyên, chi nhánh…"})}${p.manual?field("Cách tính phí",k+"cycle",l.cycle||"year",{options:[["year","Lặp lại mỗi năm"],["once","Một lần cho cả kỳ hạn"]]})+field("Giá cấu hình (đ)",k+"customPrice",l.customPrice,{type:"number",placeholder:"Nhập giá đã xác nhận"}):!w.p.monthly?field("Số "+p.unit+" cần dùng",k+"users",l.users,{type:"number",min:1,max:100000}):""}${!p.manual&&!w.p.block&&!w.p.monthly&&l.users>w.p.base?field("Đơn giá năm cho toàn bộ cấu hình (đ)",k+"customPrice",l.customPrice,{type:"number",full:true,placeholder:"Nhập đúng tổng giá cấu hình trên Store"}):""}${p.id==="custom"?field("Tên phân hệ",k+"customName",l.customName,{full:true}):""}${p.profilePrice?field("Gói 10 hồ sơ mua riêng",k+"profiles",l.profiles,{type:"number",max:10000,hint:"Nhập số gói hồ sơ ngoài quyền đã mua."}):""}${w.p.branch?field("Chi nhánh mua thêm",k+"branches",l.branches,{type:"number",max:10000}):""}</div><div class="moneyline"><span class="subline">${expansion}</span><strong>${w.unpriced?"Chờ đối chiếu":money(w.sum)+(l.cycle==="once"?" / một lần":"/năm")}</strong></div>${w.unpriced?'<p class="help">Điền đơn giá đã đối chiếu trên Store cho cấu hình này.</p>':""}<small class="micro">${external(source(p),"Đối chiếu trên MISA Store")}${w.needStore?" · Chiết khấu theo cấu hình cần đối chiếu.":""}</small></div>`;
+ const isFiscal=["finance","finance360"].includes(l.product);const expansion=w.p.block?`<span>${w.p.base} ${enc(p.unit)} cơ sở + ${w.blocks} gói mua thêm × ${w.p.block}.</span>`:p.manual?"":w.p.monthly?enc(w.scope):enc(w.p.base+" "+p.unit+" trong gói.");
+ return `<div class="mini"><div class="linehead">${appicon(p)}<div><h3>${enc(w.name)}</h3><small class="muted">${enc(p.group)}</small></div>${ibtn("remove:lines:"+index,"Bỏ phân hệ","trash")}</div><div class="fieldgrid">${!p.manual?field("Gói sản phẩm",k+"plan",l.plan,{options:p.plans.map(a=>a.name)}):field("Phạm vi / cấu hình",k+"spec",l.spec,{placeholder:"Số user, tài nguyên, chi nhánh…"})}${p.manual?field("Cách tính phí",k+"cycle",l.cycle||"year",{options:[["year","Lặp lại mỗi năm"],["once","Một lần cho cả kỳ hạn"]]})+field("Giá cấu hình (đ)",k+"customPrice",l.customPrice,{type:"number",placeholder:"Nhập giá đã xác nhận"}):!w.p.monthly?isFiscal&&l.users===w.p.base?"":field(isCombo(l)&&!isFiscal?"Số người dùng cả combo":"Số "+p.unit+" cần dùng",k+"users",l.users,{type:"number",min:1,max:100000,hint:isCombo(l)&&!isFiscal?"Chỉ tăng ô này khi mua thêm cho cả bộ.":""}):""}${!p.manual&&!w.p.block&&!w.p.monthly&&l.users>w.p.base?field("Đơn giá năm cho toàn bộ cấu hình (đ)",k+"customPrice",l.customPrice,{type:"number",full:true,placeholder:"Nhập đúng tổng giá cấu hình trên Store"}):""}${p.id==="custom"?field("Tên phân hệ",k+"customName",l.customName,{full:true}):""}${p.profilePrice?field(p.id==="hr"?"Gói 10 hồ sơ chung cho 3 phân hệ":"Gói 10 hồ sơ mua riêng",k+"profiles",l.profiles,{type:"number",max:10000,hint:p.id==="hr"?"Áp dụng đồng thời cho Thông tin nhân sự, Chấm công và Tiền lương.":"Nhập số gói hồ sơ ngoài quyền đã mua."}):""}${w.p.branch?field("Chi nhánh mua thêm",k+"branches",l.branches,{type:"number",max:10000}):""}</div><div class="moneyline"><span class="subline">${expansion}${w.retail?.length?" Chưa gồm mục mua lẻ.":""}</span><strong>${w.unpriced?"Chờ đối chiếu":money(w.sum)+(l.cycle==="once"?" / một lần":"/năm")}</strong></div>${w.unpriced?'<p class="help">Điền đơn giá đã đối chiếu trên Store cho cấu hình này.</p>':""}<small class="micro">${external(source(p),"Đối chiếu trên MISA Store")}${w.needStore?" · Chiết khấu theo cấu hình cần đối chiếu.":""}</small>${retailPanel(l,index,w)}</div>`;
 }
 function serviceEditor(r,i){const k="svc."+i+".";return `<div class="mini"><div class="hrow between"><h3>${enc(r.name)}</h3>${ibtn("remove:services:"+i,"Bỏ dịch vụ","trash")}</div><div class="fieldgrid">${field("Tên dịch vụ",k+"name",r.name,{full:true})}${field("Số lượng ("+SERVICE_TYPES[r.type].unit+")",k+"qty",r.qty,{type:"number",min:1,max:1000})}${field("Đơn giá (đ)",k+"price",r.price,{type:"number",placeholder:"Đơn giá xác nhận"})}${field("Mô tả phạm vi dịch vụ",k+"description",serviceDescription(r),{type:"textarea",full:true,rows:3,hint:"Kiểm tra số ngày, số học viên và hình thức theo gói trước khi gửi."})}</div><div class="moneyline"><span class="help">${trainingOf(r)?"Đào tạo":"Dịch vụ triển khai"} · tính một lần</span><strong>${r.price===null?"Chờ giá":money(r.qty*r.price)}</strong></div></div>`;}
-function productsForm(){return `<div class="panel-head"><div><h2>Phần mềm & dịch vụ</h2><p class="help hsub">Chọn đúng gói, quy mô và kỳ tính phí. Có thể thêm nhiều cấu hình của cùng một sản phẩm.</p></div></div><div class="stack">${S.lines.map(lineEditor).join("")||'<div class="empty">Hồ sơ chưa có phân hệ phần mềm.</div>'}</div><div class="sectionfoot">${btn("choose-product","Thêm phân hệ","plus","small")}</div><div class="subsection"><h3>Đào tạo và triển khai</h3><div class="stack">${S.services.map(serviceEditor).join("")||'<p class="help">Chọn dịch vụ nếu có trong phạm vi báo giá.</p>'}</div><div class="sectionfoot">${btn("choose-service","Thêm dịch vụ","plus","small")}</div></div>`;}
+function productsForm(){return `<div class="panel-head"><div><h2>Phần mềm & dịch vụ</h2><p class="help hsub">Chọn gói, quy mô và kỳ tính phí. Với combo, chọn Mua thêm sản phẩm lẻ ngay dưới gói để tăng riêng từng phân hệ.</p></div></div><div class="stack">${S.lines.map(lineEditor).join("")||'<div class="empty">Hồ sơ chưa có phân hệ phần mềm.</div>'}</div><div class="sectionfoot">${btn("choose-product","Thêm phân hệ","plus","small")}</div><div class="subsection"><h3>Đào tạo và triển khai</h3><div class="stack">${S.services.map(serviceEditor).join("")||'<p class="help">Chọn dịch vụ nếu có trong phạm vi báo giá.</p>'}</div><div class="sectionfoot">${btn("choose-service","Thêm dịch vụ","plus","small")}</div></div>`;}
 function commercial(){
  const t=activeTerm(S),v=calculate(S,t),y=t.years,k="term."+y+".";
 
@@ -1431,7 +1685,7 @@ function closeModal(){if(dialog.open)dialog.close();document.body.appendChild($(
 function catalogCards(query="",group="",adding=false){
  const norm=x=>x.normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[đĐ]/g,"d").toLowerCase();
  const items=businessProducts.filter(p=>(!group||p.group===group)&&norm(p.name+" "+p.desc+" "+p.plans.map(v=>v.name).join(" ")).includes(norm(query)));
- return items.map(p=>`<article class="catalogrow"><header>${appicon(p)}<div><div class="micro">${enc(p.group)}</div><h3>${enc(p.name)}</h3></div></header><p>${enc(p.desc)}</p><strong>${p.configured?planPrice(p.plans[0]):p.manual?(p.from?"Từ "+p.from:"Báo giá theo cấu hình"):money(p.plans[0].price)+(p.plans[0].monthly?" / tháng":" / năm")}</strong><footer>${p.manual?"Giá nhập riêng":p.plans.length+" gói niêm yết"}${btn((adding?"add-product:":"catalog-detail:")+p.id,adding?"Thêm":"Xem gói",adding?"plus":"","small")}</footer></article>`).join("")||'<div class="empty">Không tìm thấy phân hệ phù hợp.</div>';
+ return items.map(p=>`<article class="catalogrow"><header>${appicon(p)}<div><div class="micro">${enc(p.group)}</div><h3>${enc(p.name)}</h3></div></header><p>${enc(p.desc)}${Object.hasOwn(comboNames,p.id)?" <b>Có thể mua thêm sản phẩm lẻ.</b>":""}</p><strong>${p.configured?planPrice(p.plans[0]):p.manual?(p.from?"Từ "+p.from:"Báo giá theo cấu hình"):money(p.plans[0].price)+(p.plans[0].monthly?" / tháng":" / năm")}</strong><footer>${p.manual?"Giá nhập riêng":p.plans.length+" gói niêm yết"}${btn((adding?"add-product:":"catalog-detail:")+p.id,adding?"Thêm":"Xem gói",adding?"plus":"","small")}</footer></article>`).join("")||'<div class="empty">Không tìm thấy phân hệ phù hợp.</div>';
 }
 function priceBrowser(adding=false){const k=adding?"pick":"price";return `<div class="filters"><input class="search" id="${k}-search" placeholder="Tìm tên phần mềm hoặc nghiệp vụ" aria-label="Tìm phân hệ"><select class="select compact" id="${k}-group" aria-label="Lọc nhóm giải pháp"><option value="">Tất cả nhóm</option>${GROUPS.map(n=>`<option>${enc(n)}</option>`).join("")}</select></div><div class="cards" id="${k}-cards">${catalogCards("","",adding)}</div>`;}
 function catalogView(){return headline("Bảng giá sản phẩm","Gói cơ sở, tài nguyên mua thêm và đường dẫn đối chiếu của từng phân hệ.",btn("nav:work","Về hồ sơ","file"))+`<section class="panel panel-pad"><div class="panel-head"><div><h2>Danh mục MISA AMIS</h2><p class="help hsub">39 sản phẩm và bộ giải pháp cho doanh nghiệp · Đối chiếu ngày ${PRICE_DATE}. ${external(SITE_STORE,"Mở MISA Store")}</p></div></div>${priceBrowser()}</section>`;}
@@ -1487,7 +1741,7 @@ function change(path,val,refresh=true) {
  
  if(group==="line"){
   const l=S.lines[Number(id)],p=CATALOG[l.product];
-  if(key==="plan"){const oldPlan=p.plans.find(t=>t.name===l.plan);l.plan=val;const next=p.plans.find(t=>t.name===val);l.customPrice=null;if(next&&l.users===oldPlan?.base)l.users=next.base;l.branches=0;}
+  if(key==="plan"){if(guardPlanChange(l,Number(id),val))return;const oldPlan=p.plans.find(t=>t.name===l.plan);l.plan=val;const next=p.plans.find(t=>t.name===val);l.customPrice=null;if(next&&l.users===oldPlan?.base)l.users=next.base;l.branches=0;}
   else if(key==="customPrice")l[key]=optionalMoney(val);
   else if(["profiles","branches","users","quantity"].includes(key))l[key]=int(val,100000,["quantity","users"].includes(key)?1:0);else l[key]=val;
  }else if(group==="svc"){const a=S.services[Number(id)];a[key]=key==="price"?optionalMoney(val):key==="qty"?int(val,1000,1):val;}
@@ -1512,6 +1766,7 @@ function change(path,val,refresh=true) {
  }else S[path]=val;
  {if(group==="line"&&key==="users"&&CATALOG[S.lines[Number(id)].product].manual!==true)S.lines[Number(id)].customPrice=null;if(group==="line"&&["plan","users","profiles","branches","customPrice","cycle","quantity"].includes(key))wipeStore();persist();}
  if(refresh){render();return;}
+ if(group==="line"&&isCombo(S.lines[Number(id)])){const l=S.lines[Number(id)],card=$("ra-panel-"+id)?.closest(".mini");if(card){const temp=document.createElement("div");temp.innerHTML=lineEditor(l,Number(id));for(const selector of [".moneyline",".ra-panel",".micro"]){const src=temp.querySelector(selector),dest=card.querySelector(selector);if(src&&dest)dest.innerHTML=src.innerHTML;}}}
  if(group==="term"&&tab==="commercial"){const node=document.createElement("div");node.innerHTML=commercial();const table=document.getElementById("term-math");if(table){const q=table.parentElement;q.innerHTML=node.querySelector("#term-math").parentElement.innerHTML;}}
  if(group==="case"||group==="phase"){
    const item=document.querySelectorAll(".editor-card")[Number(id)],rec=(group==="case"?S.cases:S.roadmap)[Number(id)];
@@ -1527,6 +1782,7 @@ function mutated(scroll=false){persist();closeModal();render();if(scroll)goEdito
 function goEditor(){$("editor-panel")?.scrollIntoView({block:"start",behavior:"instant"});}
 async function act(action) {
  const [cmd,id,num]=action.split(":");
+ if(cmd.startsWith("retail-"))return retailAction(cmd,id,num);
  if(cmd.startsWith("qt-"))return handleRegister(cmd,id);
  if(cmd.startsWith("team-"))return teamAction(cmd,id);
  if(extraAction(cmd))return;
@@ -1551,7 +1807,7 @@ async function act(action) {
  if(cmd==="choose-product"){modal("Thêm phân hệ",priceBrowser(true),true);return;}
  if(cmd==="catalog-detail"){detail(id);return;}
  if(cmd==="add-product"){if(!Object.hasOwn(CATALOG,id))return;
-S.lines.push(newLine(id));wipeStore();tab="products";page="work";mutated(true);return;}
+S.lines.push(newLine(id));wipeStore();tab="products";page="work";mutated(true);if(isCombo(S.lines.at(-1)))$("ra-panel-"+(S.lines.length-1))?.closest(".mini")?.scrollIntoView({block:"nearest"});return;}
  if(cmd==="store-training"){const p=CATALOG[id],r=p.storeData.services[Number(num)];S.services.push({id:uid(),type:"training",name:p.name+" · "+r[0],price:r[2]?r[1]:null,qty:1});mutated();return;}
  if(cmd==="choose-service"){modal("Thêm dịch vụ",'<p class="help">Hai mức đào tạo 1 kèm 1 tham chiếu báo giá theo khóa của CRM, Công việc và Quy trình. Giá tư vấn 3 ngày theo báo giá mẫu. Chọn giá theo phạm vi hoặc sửa đơn giá cho phân hệ khác.</p>'+[...new Set(S.lines.map(l=>l.product))].flatMap(id=>(CATALOG[id].storeData?.services||[]).map((r,i)=>`<button class="choice" data-act="store-training:${enc(id)}:${i}"><span><strong>${enc(CATALOG[id].name+" · "+r[0])}</strong><small>${r[2]?money(r[1]):"Theo báo giá"}</small></span>${ico("plus")}</button>`)).join("")+Object.entries(SERVICE_TYPES).map(([k,v])=>`<button class="choice" data-act="add-service:${k}"><span><strong>${v.name}</strong><small>${v.price===null?"Nhập giá theo phạm vi":money(v.price)+" / "+v.unit}</small></span>${ico("plus")}</button>`).join(""));return;}
  if(cmd==="add-service"){const v=SERVICE_TYPES[id];if(!v)return;S.services.push({id:uid(),type:id,name:v.name,price:v.price,qty:1});mutated();return;}
@@ -1588,7 +1844,7 @@ async function addPictures(input){
  const bitmap=await createImageBitmap(file);const ratio=Math.min(1,1800/Math.max(bitmap.width,bitmap.height));const canvas=document.createElement("canvas");canvas.width=Math.max(1,Math.round(bitmap.width*ratio));canvas.height=Math.max(1,Math.round(bitmap.height*ratio));const ctx=canvas.getContext("2d");ctx.fillStyle="#fff";ctx.fillRect(0,0,canvas.width,canvas.height);ctx.drawImage(bitmap,0,0,canvas.width,canvas.height);bitmap.close();pictures.push({src:canvas.toDataURL("image/webp",.86),caption:file.name.replace(/\.[^.]+$/,"")});}
  if(S!==project||!S.cases.includes(c))return;c.pictures=(c.pictures||[]).concat(pictures);persist();render();
 }
-document.addEventListener("change",e=>{const f=e.target;if(f.dataset.pictures!==undefined){addPictures(f).catch(er=>toast(er.message));return;}if(f.id==="file-input"){importFile(f.files[0],pickMode).catch(er=>toast(er.message));return;}if(f.dataset.field&&!f.disabled&&(f.tagName==="SELECT"||f.type==="date"||f.type==="checkbox"))change(f.dataset.field,f.type==="checkbox"?f.checked:f.value);else updateSearch(f.id);});
+document.addEventListener("change",e=>{const f=e.target;if(f.dataset.pictures!==undefined){addPictures(f).catch(er=>toast(er.message));return;}if(f.id==="file-input"){importFile(f.files[0],pickMode).catch(er=>toast(er.message));return;}if(f.dataset.field&&!f.disabled&&(f.tagName==="SELECT"||f.type==="date"||f.type==="checkbox"))change(f.dataset.field,f.type==="checkbox"?f.checked:f.value);else if(f.tagName==="SELECT")updateSearch(f.id);});
 document.addEventListener("input",e=>{const f=e.target;if(f.dataset.field&&!f.disabled&&f.tagName!=="SELECT"&&f.type!=="checkbox"&&f.type!=="date"){change(f.dataset.field,f.value,false);}else updateSearch(f.id);});
 document.addEventListener("focusout",e=>{const el=e.target;if(!el.dataset?.field||el.tagName==="SELECT"||el.type==="checkbox")return;const workPage=page,workTab=tab;setTimeout(()=>{if(el.isConnected&&!dialog.open&&page===workPage&&tab===workTab&&!document.activeElement?.matches("input,textarea,select,button,a"))render();},90);});
 document.addEventListener("submit",async e=>{e.preventDefault();const b=e.target.querySelector("button[type=submit]");if(b)b.disabled=true;try{await submitForm(e.target.id);}catch(er){toast(er.message);}finally{if(b)b.disabled=false;}});
